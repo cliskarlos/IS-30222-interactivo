@@ -58,13 +58,21 @@ table.log{border-collapse:collapse;font-size:14px;width:100%}
   <header>
     <div class="eyebrow">Ingeniería del Software (30222) · Grado en Ingeniería Informática · EUPT</div>
     <h1>Material interactivo</h1>
-    <p class="lead">Ejercicios autocorregibles para practicar <strong>con método</strong> lo que luego aplicas en el proyecto: escribir requisitos, modelar en UML, diseñar con criterio y diseñar pruebas. Cada respuesta se corrige al momento y explica el porqué.</p>
+    <p class="lead">Ejercicios autocorregibles para practicar <strong>con método</strong> lo que luego aplicas en el proyecto: entender el proceso, escribir requisitos, modelar en UML, diseñar con criterio y diseñar pruebas. Cada respuesta se corrige al momento y explica el porqué.</p>
   </header>
+
+  <section class="tema" aria-labelledby="t1">
+    <div class="tema-h"><div class="n">Tema 1</div><h2 id="t1">Introducción a la ingeniería del software</h2></div>
+    <div class="cards">
+      <a class="res" href="t1-proceso-profesion.html"><h3>Proceso y profesión</h3><p>Atributos de calidad, actividades y modelos de proceso, ágil y DevOps, y código generado por IA que falla en un caso.</p><div class="tags"><span>Modelos de proceso</span><span>Ágil · DevOps · IA</span></div></a>
+    </div>
+  </section>
 
   <section class="tema" aria-labelledby="t2">
     <div class="tema-h"><div class="n">Tema 2</div><h2 id="t2">Determinación de requisitos</h2></div>
     <div class="cards">
       <a class="res" href="t2-clasificador-requisitos.html"><h3>Clasificador de requisitos</h3><p>Distingue funcionales, no funcionales y del dominio, y convierte requisitos vagos en verificables.</p><div class="tags"><span>Tipos de requisito</span><span>Verificabilidad</span></div></a>
+      <a class="res" href="t2-capturar-requisitos.html"><h3>Capturar y priorizar requisitos</h3><p>Qué cualidad falla, cómo elicitar, historias de usuario y casos de uso, MoSCoW y trazabilidad.</p><div class="tags"><span>Historias · Casos de uso</span><span>MoSCoW · Trazabilidad</span></div></a>
     </div>
   </section>
 
@@ -74,13 +82,15 @@ table.log{border-collapse:collapse;font-size:14px;width:100%}
       <a class="res" href="t3-relaciones-uml.html"><h3>Relaciones UML</h3><p>Asociación, agregación, composición, herencia, realización, «include» y «extend»: cuál toca en cada caso.</p><div class="tags"><span>Clases</span><span>Casos de uso</span></div></a>
       <a class="res" href="t3-constructor-clases.html"><h3>Constructor de diagramas de clases</h3><p>Del enunciado al diagrama: técnica de los sustantivos, relaciones y multiplicidades.</p><div class="tags"><span>Modelo de dominio</span><span>Multiplicidad</span></div></a>
       <a class="res" href="t3-taller-estados.html"><h3>Taller de diagramas de estados</h3><p>Ejecuta una máquina de estados con eventos y guardas, y caza los errores de un diagrama mal hecho.</p><div class="tags"><span>Estados</span><span>Eventos y guardas</span></div></a>
+      <a class="res" href="t3-que-diagrama.html"><h3>¿Qué diagrama uso?</h3><p>Elige el diagrama que responde a cada pregunta y repasa la notación que más se confunde.</p><div class="tags"><span>Cinco diagramas</span><span>Notación</span></div></a>
     </div>
   </section>
 
   <section class="tema" aria-labelledby="t4">
     <div class="tema-h"><div class="n">Tema 4</div><h2 id="t4">Diseño de sistemas y de objetos</h2></div>
     <div class="cards">
-      <a class="res" href="t4-principios-patrones.html"><h3>Principios y patrones de diseño</h3><p>Qué principio se incumple, qué patrón lo resuelve (si alguno) y por qué un cuadrado no siempre es un rectángulo.</p><div class="tags"><span>SOLID</span><span>Observer · Strategy · State</span></div></a>
+      <a class="res" href="t4-arquitectura.html"><h3>Arquitectura y vistas</h3><p>Estilos arquitectónicos, vistas de paquetes, componentes y despliegue, capas y categorías de patrones.</p><div class="tags"><span>Estilos · Capas</span><span>Componentes · Despliegue</span></div></a>
+      <a class="res" href="t4-principios-patrones.html"><h3>Principios y patrones de diseño</h3><p>Qué principio se incumple, qué patrón lo resuelve (si alguno) y por qué un cuadrado no siempre es un rectángulo.</p><div class="tags"><span>SOLID · KISS · YAGNI</span><span>Patrones GoF</span></div></a>
     </div>
   </section>
 
@@ -88,6 +98,7 @@ table.log{border-collapse:collapse;font-size:14px;width:100%}
     <div class="tema-h"><div class="n">Tema 5</div><h2 id="t5">Prueba del producto software</h2></div>
     <div class="cards">
       <a class="res" href="t5-laboratorio-pruebas.html"><h3>Laboratorio de pruebas</h3><p>Particiones de equivalencia y valores límite, complejidad ciclomática y tablas de decisión.</p><div class="tags"><span>Caja negra</span><span>Caja blanca</span></div></a>
+      <a class="res" href="t5-fundamentos-pruebas.html"><h3>Fundamentos y automatización</h3><p>Verificación y validación, niveles, error, defecto y fallo, el caso que rompe el código, y JUnit y TDD.</p><div class="tags"><span>V&amp;V · Niveles</span><span>JUnit · TDD</span></div></a>
     </div>
   </section>
 
@@ -113,6 +124,7 @@ table.log{border-collapse:collapse;font-size:14px;width:100%}
     <table class="log">
       <thead><tr><th scope="col">Versión</th><th scope="col">Fecha</th><th scope="col">Cambios</th></tr></thead>
       <tbody>
+        <tr><td>1.1</td><td>Diciembre de 2026</td><td>Cinco páginas nuevas: proceso y profesión (Tema 1), capturar y priorizar requisitos (Tema 2), ¿qué diagrama uso? (Tema 3), arquitectura y vistas (Tema 4) y fundamentos y automatización de pruebas (Tema 5). Actualizada con los contenidos del curso: catálogo de patrones completo (Factory, Singleton, Adapter, Facade) y principios KISS y YAGNI; multiplicidades con 0..*; notación de transiciones Evento [guarda] / acción; autorrevisión con E4 (plan de pruebas y matriz de trazabilidad) y E5 (dossier final).</td></tr>
         <tr><td>1.0</td><td>Octubre de 2026</td><td>Primera versión publicada: siete páginas de ejercicios de los temas 2 a 5 y del proyecto.</td></tr>
       </tbody>
     </table>
@@ -120,14 +132,14 @@ table.log{border-collapse:collapse;font-size:14px;width:100%}
 
   <section id="creditos" aria-labelledby="cred" class="credits">
     <h2 id="cred">Créditos y cómo citar</h2>
-    <p><strong>Autor:</strong> Carlos Marín Lora, Escuela Universitaria Politécnica de Teruel, Universidad de Zaragoza. Versión 1.0, octubre de 2026.</p>
+    <p><strong>Autor:</strong> Carlos Marín Lora, Escuela Universitaria Politécnica de Teruel, Universidad de Zaragoza. Versión 1.1, diciembre de 2026.</p>
     <p><strong>Licencia:</strong> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license">Creative Commons Reconocimiento-NoComercial-CompartirIgual 4.0 Internacional</a>. Puedes usar, adaptar y compartir este material citando la autoría, sin fines comerciales y con la misma licencia.</p>
     <p><strong>Elaboración:</strong> el diseño didáctico, los contenidos y los criterios de corrección son del autor. El código de las páginas y parte de la redacción de los ejercicios se desarrollaron con ayuda de IA generativa (Claude, de Anthropic), bajo la dirección y con la revisión del autor.</p>
     <p><strong>Privacidad:</strong> se registran de forma anónima las visitas y, para cada ejercicio, si la primera respuesta es un acierto o un fallo, mediante GoatCounter, sin cookies ni identificadores personales. Los datos se usan solo para mejorar la docencia y se publican agregados.</p>
     <p><strong>Tipografía:</strong> Roboto y Roboto Mono, con licencia Apache 2.0, alojadas en este mismo sitio.</p>
     <p><strong>Cómo citar:</strong></p>
     <pre class="cite">Marín Lora, C. (2026). Ingeniería del Software: material interactivo
-(Versión 1.0) [Recurso educativo abierto]. Escuela Universitaria
+(Versión 1.1) [Recurso educativo abierto]. Escuela Universitaria
 Politécnica de Teruel, Universidad de Zaragoza.</pre>
     <!-- Tras la primera versión en Zenodo, añadir aquí: <p><strong>DOI:</strong> <a href="https://doi.org/10.5281/zenodo.XXXXXXX">10.5281/zenodo.XXXXXXX</a></p> y añadir el DOI al final de la cita. -->
   </section>

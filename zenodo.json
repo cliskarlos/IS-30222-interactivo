@@ -1,0 +1,23 @@
+{
+  "title": "Ingeniería del Software: material interactivo",
+  "upload_type": "lesson",
+  "description": "<p>Recurso educativo abierto con ejercicios interactivos y autocorregibles para la asignatura Ingeniería del Software (30222) del Grado en Ingeniería Informática de la Escuela Universitaria Politécnica de Teruel (Universidad de Zaragoza).</p><p>Incluye: atributos de calidad, actividades y modelos de proceso, ágil, DevOps y revisión de código generado por IA (Tema 1); clasificador de requisitos y reescritura de requisitos verificables, cualidades de un requisito, elicitación, historias de usuario y casos de uso, MoSCoW y trazabilidad (Tema 2); entrenador de relaciones UML, constructor guiado de diagramas de clases y taller de diagramas de estados, elección de diagrama y notación UML (Tema 3); principios SOLID, DRY, KISS y YAGNI, patrones del catálogo GoF (Factory, Singleton, Adapter, Facade, Observer, Strategy y State) y demostración del principio de Liskov y estilos arquitectónicos, vistas, capas y categorías de patrones (Tema 4); verificación y validación, niveles de prueba, error, defecto y fallo, JUnit y TDD, y laboratorio de pruebas con particiones de equivalencia, valores límite, complejidad ciclomática y tablas de decisión (Tema 5); y una lista de autorrevisión del proyecto.</p><p>Web estática. Registro opcional, anónimo y agregado de aciertos y fallos (GoatCounter), sin cookies ni identificadores personales.</p>",
+  "creators": [
+    {
+      "name": "Marín Lora, Carlos",
+      "affiliation": "Escuela Universitaria Politécnica de Teruel, Universidad de Zaragoza"
+    }
+  ],
+  "license": "cc-by-nc-sa-4.0",
+  "access_right": "open",
+  "language": "spa",
+  "version": "1.1.0",
+  "keywords": [
+    "ingeniería del software",
+    "recurso educativo abierto",
+    "UML",
+    "requisitos",
+    "patrones de diseño",
+    "pruebas de software"
+  ]
+}

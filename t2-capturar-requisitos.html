@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capturar y priorizar requisitos · IS 30222</title>
+<meta name="description" content="Cualidades de un requisito, elicitación, actividades de la ingeniería de requisitos, historias de usuario y casos de uso, MoSCoW y trazabilidad.">
+<meta name="author" content="Carlos Marín Lora">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+/* Layout: una columna con pestañas; cada pestaña es una ronda de ejercicios autocorregibles con explicación */
+:root{
+  --bg:#FAF9FC; --surface:#FFFFFF; --fg:#17131D; --muted:#675F72; --line:#E2DCEA;
+  --plum:#611BB8; --on-plum:#FFFFFF; --tint:#EEE8F7;
+  --ok:#1D7148; --ok-bg:#E4F3EA; --ko:#B3261E; --ko-bg:#FBE9E7; --warn:#8A5A00; --warn-bg:#FBF0D9;
+  --font:'Roboto',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Roboto Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131017; --surface:#1C1822; --fg:#ECE8F2; --muted:#A49CAF; --line:#342D3E;
+  --plum:#B892F2; --on-plum:#160F20; --tint:#2A2137;
+  --ok:#7DD8A8; --ok-bg:#15301F; --ko:#F39A92; --ko-bg:#3B1B19; --warn:#F0C46A; --warn-bg:#3A2C0F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131017; --surface:#1C1822; --fg:#ECE8F2; --muted:#A49CAF; --line:#342D3E;
+  --plum:#B892F2; --on-plum:#160F20; --tint:#2A2137;
+  --ok:#7DD8A8; --ok-bg:#15301F; --ko:#F39A92; --ko-bg:#3B1B19; --warn:#F0C46A; --warn-bg:#3A2C0F; color-scheme:dark}
+
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--plum)}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.1;margin:4px 0 8px;font-weight:700;text-wrap:balance}
+h2{font-size:20px;margin:0;text-wrap:balance}
+h3{font-size:15px;margin:0;font-weight:500}
+.intro,.muted{color:var(--muted);margin:0;max-width:62ch}
+code{font-family:var(--mono);font-size:.9em;background:var(--tint);padding:1px 5px;border-radius:4px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{font:inherit;font-size:15px;padding:10px 14px;border:0;background:none;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--plum);border-bottom-color:var(--plum);font-weight:500}
+.panel{display:flex;flex-direction:column;gap:16px}
+.progress{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--plum);width:0;transition:width .25s}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.scen{font-size:17px;margin:0;text-wrap:pretty}
+pre.code{margin:0;font-family:var(--mono);font-size:13.5px;line-height:1.6;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto}
+.q{font-size:14px;color:var(--muted);margin:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.opt{font:inherit;font-size:15px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.opt b{font-family:var(--mono);font-weight:500;color:var(--plum);margin-right:6px}
+.opt:hover:not(:disabled){border-color:var(--plum)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)} .opt.ok b{color:inherit}
+.opt.ko{background:var(--ko-bg);border-color:var(--ko);color:var(--ko)} .opt.ko b{color:inherit}
+.fb{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.verdict{font-weight:700}
+.verdict.ok{color:var(--ok)} .verdict.ko{color:var(--ko)}
+.exp{margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-size:15px;font-weight:500;padding:9px 16px;border-radius:10px;border:1px solid var(--plum);background:var(--plum);color:var(--on-plum);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--plum)}
+button:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+.big{font-size:44px;font-weight:700;color:var(--plum);font-variant-numeric:tabular-nums;line-height:1}
+.fails{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.fails li{font-size:14px;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.fails b{color:var(--plum);font-weight:500}
+
+table.trace{border-collapse:collapse;font-family:var(--mono);font-size:13.5px;font-variant-numeric:tabular-nums;width:100%}
+.trace th,.trace td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.trace th{font-family:var(--font);font-weight:500;color:var(--muted);font-size:13px}
+.trace td.chg{color:var(--plum);font-weight:500}
+.trace-wrap{overflow-x:auto}
+.result{padding:12px 14px;border-radius:10px;font-size:15px}
+.result.ok{background:var(--ok-bg);color:var(--ok)} .result.ko{background:var(--ko-bg);color:var(--ko)}
+.foot{font-size:13px;color:var(--muted);margin:0}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+.opt.warn{background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}
+.verdict.warn{color:var(--warn)}
+.card table.mini{border-collapse:collapse;font-size:14px;margin-top:10px;width:100%}
+.card table.mini th,.card table.mini td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.card table.mini th{color:var(--muted);font-weight:500;font-size:13px}
+.opts.stack{grid-template-columns:1fr}
+.ctx{font-size:13px;color:var(--muted);margin:0;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="site" aria-label="Navegación"><a href="index.html">← Ingeniería del Software · Material interactivo</a><span>EUPT · Universidad de Zaragoza</span></nav>
+  <header>
+    <div class="eyebrow">IS 30222 · Tema 2 · Requisitos</div>
+    <h1>Capturar y priorizar requisitos</h1>
+    <p class="intro">Del requisito suelto al documento que otra persona puede construir: qué falla en un requisito, cómo se descubren, cómo se capturan, cómo se priorizan y cómo se trazan.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Bloque">
+    <button role="tab" id="tab-cualidad" aria-controls="p-cualidad" aria-selected="true">¿Qué cualidad falla?</button>
+    <button role="tab" id="tab-elicitacion" aria-controls="p-elicitacion" aria-selected="false">Elicitación</button>
+    <button role="tab" id="tab-actividad" aria-controls="p-actividad" aria-selected="false">Actividad</button>
+    <button role="tab" id="tab-captura" aria-controls="p-captura" aria-selected="false">Historias y casos de uso</button>
+    <button role="tab" id="tab-moscow" aria-controls="p-moscow" aria-selected="false">MoSCoW</button>
+    <button role="tab" id="tab-trazabilidad" aria-controls="p-trazabilidad" aria-selected="false">Trazabilidad</button>
+  </div>
+
+  <section class="panel" id="p-cualidad" role="tabpanel" aria-labelledby="tab-cualidad"></section>
+  <section class="panel" id="p-elicitacion" role="tabpanel" aria-labelledby="tab-elicitacion" hidden></section>
+  <section class="panel" id="p-actividad" role="tabpanel" aria-labelledby="tab-actividad" hidden></section>
+  <section class="panel" id="p-captura" role="tabpanel" aria-labelledby="tab-captura" hidden></section>
+  <section class="panel" id="p-moscow" role="tabpanel" aria-labelledby="tab-moscow" hidden></section>
+  <section class="panel" id="p-trazabilidad" role="tabpanel" aria-labelledby="tab-trazabilidad" hidden></section>
+
+  <p class="foot">Ingeniería del Software · Grado en Ingeniería Informática · EUPT. Los aciertos y fallos se cuentan de forma anónima y agregada, sin cookies ni datos personales.</p>
+  <footer class="site"><p>© 2026 Carlos Marín Lora. Material publicado con licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license">CC BY-NC-SA 4.0</a>.</p><p><a href="index.html#creditos">Créditos y cómo citar</a></p></footer>
+</div>
+<script src="assets/metricas.js"></script>
+<script>
+const TABS=[
+{
+"id": "cualidad",
+"mname": "cualidad",
+"q": "¿Qué cualidad incumple?",
+"opts": [
+[
+"amb",
+"Ambiguo"
+],
+[
+"nover",
+"No verificable"
+],
+[
+"incons",
+"Inconsistente"
+],
+[
+"nofact",
+"No factible"
+],
+[
+"incomp",
+"Incompleto"
+]
+],
+"items": [
+{
+"txt": "\"El sistema enviará las notificaciones de forma adecuada.\"",
+"ans": "nover",
+"alt": [
+"amb"
+],
+"exp": "\"Adecuada\" no se puede medir: no hay prueba que diga si se cumple. Reescrito: \"enviará la notificación en menos de 1 minuto desde que cambia el estado del pedido\"."
+},
+{
+"txt": "\"El usuario podrá exportar sus datos a varios formatos.\"",
+"ans": "incomp",
+"alt": [
+"amb"
+],
+"exp": "¿Qué formatos? Falta información para construirlo y para probarlo. Reescrito: \"a CSV y a PDF\"."
+},
+{
+"txt": "\"La app estará disponible el 100 % del tiempo, sin ninguna interrupción, ni siquiera para mantenimiento.\"",
+"ans": "nofact",
+"exp": "Ningún sistema real garantiza el 100 %. Un requisito factible fija una cifra alcanzable, por ejemplo el 99,5 % en horario de uso."
+},
+{
+"txt": "RF-3: \"Las reservas se pueden cancelar hasta una hora antes\". RF-9: \"Las reservas no se pueden cancelar el mismo día\".",
+"short": "RF-3 y RF-9 sobre cancelar",
+"ans": "incons",
+"exp": "Los dos requisitos se contradicen para una reserva de esta tarde. Hay que negociar cuál vale (análisis y negociación)."
+},
+{
+"txt": "\"El informe mostrará los datos del cliente o del pedido.\"",
+"ans": "amb",
+"exp": "¿Uno de los dos, a elegir, o ambos? Admite varias lecturas."
+},
+{
+"txt": "\"El sistema responderá rápido.\"",
+"ans": "nover",
+"alt": [
+"amb"
+],
+"exp": "\"Rápido\" no se puede comprobar. Verificable: \"responderá en menos de 2 s el 95 % de las veces\"."
+},
+{
+"txt": "\"El móvil más barato del mercado procesará en tiempo real el vídeo 8K de todas las cámaras de la ciudad.\"",
+"ans": "nofact",
+"exp": "No es realista con esos medios. Un requisito tiene que poder cumplirse."
+},
+{
+"txt": "\"Al registrarse, el usuario introducirá sus datos.\"",
+"ans": "incomp",
+"exp": "¿Qué datos? ¿Cuáles son obligatorios? Así no se puede diseñar el formulario ni probarlo."
+}
+]
+},
+{
+"id": "elicitacion",
+"mname": "elicitacion",
+"q": "¿Qué técnica encaja mejor?",
+"opts": [
+[
+"ent",
+"Entrevista"
+],
+[
+"cues",
+"Cuestionario"
+],
+[
+"obs",
+"Observación"
+],
+[
+"taller",
+"Taller"
+],
+[
+"proto",
+"Prototipo"
+],
+[
+"docs",
+"Análisis de documentos"
+]
+],
+"items": [
+{
+"txt": "Hay que conocer la opinión de los 400 socios de un club deportivo.",
+"ans": "cues",
+"exp": "Mucha gente y preguntas cerradas: un cuestionario llega a todos con poco esfuerzo."
+},
+{
+"txt": "La jefa de almacén sabe cómo funciona todo y tiene una hora libre esta semana.",
+"ans": "ent",
+"exp": "Una persona que conoce bien el dominio: entrevista, para preguntar y repreguntar."
+},
+{
+"txt": "Los camareros hacen el trabajo de memoria y no saben describirlo, pero se ve en cualquier turno.",
+"ans": "obs",
+"exp": "Si no saben explicarlo, mejor verlo: observación."
+},
+{
+"txt": "Compras, contabilidad y almacén no se ponen de acuerdo sobre cuándo se aprueba un pedido.",
+"ans": "taller",
+"exp": "Varios implicados con intereses distintos: un taller para llegar a un acuerdo juntos."
+},
+{
+"txt": "El cliente dice: \"ya lo sabré cuando lo vea\".",
+"ans": "proto",
+"exp": "Necesita algo que ver y tocar: un prototipo."
+},
+{
+"txt": "Hay que sustituir un sistema antiguo del que existen manuales, formularios e informes.",
+"ans": "docs",
+"exp": "Ya hay mucha información escrita: análisis de documentos."
+},
+{
+"txt": "Un único experto en normativa fiscal puede resolver todas las dudas sobre impuestos.",
+"ans": "ent",
+"exp": "Una persona experta: entrevista."
+},
+{
+"txt": "Quieres saber qué opinan de la app los 2.000 usuarios que ya la usan.",
+"ans": "cues",
+"exp": "Muchos usuarios: cuestionario."
+}
+]
+},
+{
+"id": "actividad",
+"mname": "actividad",
+"q": "¿A qué actividad de la ingeniería de requisitos pertenece?",
+"opts": [
+[
+"eli",
+"Elicitación"
+],
+[
+"ana",
+"Análisis y negociación"
+],
+[
+"esp",
+"Especificación"
+],
+[
+"val",
+"Validación"
+],
+[
+"ges",
+"Gestión"
+]
+],
+"items": [
+{
+"txt": "El cliente pide añadir un campo nuevo; se registra la petición y se estima a qué partes afecta.",
+"ans": "ges",
+"exp": "Controlar los cambios (registrar, evaluar el impacto, decidir) es gestión."
+},
+{
+"txt": "Marketing quiere pedir más datos al cliente y el departamento legal quiere pedir menos; se busca un acuerdo.",
+"ans": "ana",
+"exp": "Resolver conflictos entre implicados es análisis y negociación."
+},
+{
+"txt": "Se enseña un prototipo al cliente para confirmar que los requisitos son los que quiere.",
+"ans": "val",
+"exp": "Comprobar que los requisitos son correctos y completos antes de construir es validación."
+},
+{
+"txt": "Se observa a los enfermeros durante un turno.",
+"ans": "eli",
+"exp": "Descubrir los requisitos es elicitación."
+},
+{
+"txt": "Se redacta el SRS con los requisitos acordados.",
+"ans": "esp",
+"exp": "Documentarlos es especificación."
+},
+{
+"txt": "Se detecta que dos requisitos se contradicen y se decide cuál prevalece.",
+"ans": "ana",
+"exp": "Detectar conflictos y decidir es análisis y negociación."
+},
+{
+"txt": "Se publica la versión 1.3 del SRS con el registro de lo que ha cambiado.",
+"ans": "ges",
+"exp": "Versionar el SRS es gestión."
+},
+{
+"txt": "Se revisa el SRS con el cliente, requisito a requisito, antes de empezar el diseño.",
+"ans": "val",
+"exp": "Una revisión con el cliente es una técnica de validación."
+}
+]
+},
+{
+"id": "captura",
+"mname": "captura",
+"q": "Elige la respuesta.",
+"stack": true,
+"opts": [
+[
+"a",
+"a"
+],
+[
+"b",
+"b"
+]
+],
+"items": [
+{
+"txt": "¿Cuál es una historia de usuario bien formada?",
+"short": "Historia de usuario bien formada",
+"opts": [
+[
+"a",
+"Como vecino quiero apuntarme a una actividad del centro cívico para reservar plaza sin hacer cola."
+],
+[
+"b",
+"El sistema tendrá un formulario de inscripción conectado a una base de datos."
+],
+[
+"c",
+"Como sistema quiero guardar las inscripciones para tenerlas guardadas."
+]
+],
+"ans": "a",
+"exp": "Rol real, objetivo y beneficio. La segunda describe una solución técnica; la tercera tiene como rol al propio sistema y un beneficio vacío."
+},
+{
+"txt": "Historia: \"Como cliente quiero recibir un aviso cuando mi pedido salga del almacén para saber cuándo llegará\". ¿Cuál es un buen criterio de aceptación?",
+"short": "Criterio de aceptación del aviso de envío",
+"opts": [
+[
+"a",
+"Dado un pedido pagado, cuando sale del almacén, entonces el cliente recibe un aviso con el número de seguimiento."
+],
+[
+"b",
+"El aviso debe funcionar bien."
+],
+[
+"c",
+"Las notificaciones se enviarán con un servicio de mensajería en la nube."
+]
+],
+"ans": "a",
+"exp": "Un criterio de aceptación dice cuándo la historia está terminada, en forma comprobable (dado / cuando / entonces)."
+},
+{
+"txt": "\"Como usuario quiero filtrar las ofertas.\" ¿Qué le falta?",
+"short": "Historia sin beneficio",
+"opts": [
+[
+"a",
+"El beneficio (el para qué)"
+],
+[
+"b",
+"El rol"
+],
+[
+"c",
+"El objetivo"
+],
+[
+"d",
+"Nada, está completa"
+]
+],
+"ans": "a",
+"exp": "Falta el \"para…\". Además, \"usuario\" es un rol vago: mejor uno concreto, como \"comprador\"."
+},
+{
+"txt": "Un proceso de devolución con varios pasos, validaciones y excepciones (producto usado, fuera de plazo, sin ticket). ¿Qué técnica encaja?",
+"short": "Devolución con muchas excepciones",
+"opts": [
+[
+"a",
+"Historia de usuario"
+],
+[
+"b",
+"Caso de uso narrativo"
+]
+],
+"ans": "b",
+"exp": "Muchas interacciones y excepciones que conviene detallar: caso de uso narrativo."
+},
+{
+"txt": "Una funcionalidad sencilla que se quiere priorizar y comentar con el cliente en la próxima reunión. ¿Qué técnica encaja?",
+"short": "Funcionalidad sencilla para priorizar",
+"opts": [
+[
+"a",
+"Historia de usuario"
+],
+[
+"b",
+"Caso de uso narrativo"
+]
+],
+"ans": "a",
+"exp": "Ligera y conversacional: historia de usuario. No son excluyentes."
+},
+{
+"txt": "En un caso de uso narrativo, \"el usuario ha iniciado sesión\" es…",
+"short": "\"El usuario ha iniciado sesión\"",
+"opts": [
+[
+"a",
+"Una precondición"
+],
+[
+"b",
+"Un paso del flujo principal"
+],
+[
+"c",
+"Un flujo alternativo"
+],
+[
+"d",
+"Una postcondición"
+]
+],
+"ans": "a",
+"exp": "Es lo que tiene que cumplirse antes de empezar."
+},
+{
+"txt": "\"La reserva queda registrada y se envía un correo de confirmación\", al final del caso de uso, es…",
+"short": "\"La reserva queda registrada\"",
+"opts": [
+[
+"a",
+"Una precondición"
+],
+[
+"b",
+"Un paso del flujo principal"
+],
+[
+"c",
+"Un flujo alternativo"
+],
+[
+"d",
+"Una postcondición"
+]
+],
+"ans": "d",
+"exp": "Describe cómo queda el sistema al terminar: postcondición."
+},
+{
+"txt": "\"Si la tarjeta es rechazada, el sistema lo indica y permite usar otra\" es…",
+"short": "\"Si la tarjeta es rechazada…\"",
+"opts": [
+[
+"a",
+"Una precondición"
+],
+[
+"b",
+"Un paso del flujo principal"
+],
+[
+"c",
+"Un flujo alternativo o excepción"
+],
+[
+"d",
+"Una postcondición"
+]
+],
+"ans": "c",
+"exp": "Lo que pasa cuando algo se sale del camino feliz."
+},
+{
+"txt": "En \"dado / cuando / entonces\", ¿qué parte describe el resultado esperado?",
+"short": "Dado / cuando / entonces",
+"opts": [
+[
+"a",
+"Dado"
+],
+[
+"b",
+"Cuando"
+],
+[
+"c",
+"Entonces"
+]
+],
+"ans": "c",
+"exp": "Dado: el contexto. Cuando: la acción. Entonces: el resultado que se comprueba."
+}
+]
+},
+{
+"id": "moscow",
+"mname": "moscow",
+"ctx": "App de pedidos de una panadería. Primera versión, para dentro de un mes.",
+"q": "¿Qué prioridad le darías?",
+"opts": [
+[
+"must",
+"Must (imprescindible)"
+],
+[
+"should",
+"Should (importante)"
+],
+[
+"could",
+"Could (deseable)"
+],
+[
+"wont",
+"Won't (no en esta versión)"
+]
+],
+"items": [
+{
+"txt": "Hacer un pedido.",
+"ans": "must",
+"exp": "Sin esto no hay app: Must."
+},
+{
+"txt": "Ver los productos con su precio.",
+"ans": "must",
+"exp": "Es imprescindible para poder pedir."
+},
+{
+"txt": "Recibir un aviso cuando el pedido esté listo.",
+"ans": "should",
+"alt": [
+"could"
+],
+"exp": "Aporta mucho valor, pero la app funciona sin él (el cliente puede ir a la hora indicada): Should."
+},
+{
+"txt": "Guardar pedidos favoritos para repetirlos con un clic.",
+"ans": "could",
+"exp": "Cómodo, pero prescindible: Could."
+},
+{
+"txt": "Programa de puntos de fidelización.",
+"ans": "wont",
+"alt": [
+"could"
+],
+"exp": "No cabe en un mes y no es necesario para lanzar: Won't en esta versión, que no es \"nunca\"."
+},
+{
+"txt": "Cancelar un pedido antes de que se empiece a preparar.",
+"ans": "should",
+"alt": [
+"must"
+],
+"exp": "Muy conveniente; según el negocio puede ser Must. Lo importante es justificarlo."
+},
+{
+"txt": "Elegir el color de la interfaz.",
+"ans": "could",
+"alt": [
+"wont"
+],
+"exp": "Estético: Could, si sobra tiempo."
+},
+{
+"txt": "Conectar los pedidos con el programa de contabilidad del obrador.",
+"ans": "wont",
+"alt": [
+"could"
+],
+"exp": "Integración costosa que se puede dejar para una versión posterior."
+}
+]
+},
+{
+"id": "trazabilidad",
+"mname": "trazabilidad",
+"q": "Elige la respuesta.",
+"stack": true,
+"opts": [
+[
+"a",
+"a"
+],
+[
+"b",
+"b"
+]
+],
+"items": [
+{
+"txt": "¿Qué requisito de esta matriz está sin cubrir?<table class=\"mini\"><tr><th>Requisito</th><th>Diseño</th><th>Prueba</th></tr><tr><td>RF-1 Inscribirse en una actividad</td><td>GestorInscripciones</td><td>CP-1</td></tr><tr><td>RF-2 Darse de baja</td><td>Inscripcion.anular()</td><td>—</td></tr><tr><td>RNF-1 Responder en menos de 2 s</td><td>Caché de actividades</td><td>CP-3 (rendimiento)</td></tr></table>",
+"short": "Requisito sin cubrir en la matriz",
+"opts": [
+[
+"a",
+"RF-1"
+],
+[
+"b",
+"RF-2"
+],
+[
+"c",
+"RNF-1"
+],
+[
+"d",
+"Ninguno"
+]
+],
+"ans": "b",
+"exp": "RF-2 no llega a ningún caso de prueba: nada comprueba que la baja funciona. Para eso sirve la matriz."
+},
+{
+"txt": "El cliente cambia el requisito RF-4. ¿Qué te dice la matriz?",
+"short": "Cambia un requisito",
+"opts": [
+[
+"a",
+"Qué elementos de diseño y qué pruebas hay que revisar"
+],
+[
+"b",
+"Quién escribió el requisito"
+],
+[
+"c",
+"Cuánto tarda en ejecutarse"
+],
+[
+"d",
+"En qué orden se programa"
+]
+],
+"ans": "a",
+"exp": "Analizar el impacto de un cambio es uno de los dos usos de la trazabilidad; el otro, comprobar que no falta nada."
+},
+{
+"txt": "Para el requisito no funcional \"responder en menos de 2 s\", ¿qué tipo de prueba aparece en su fila?",
+"short": "Prueba de un requisito no funcional",
+"opts": [
+[
+"a",
+"Una prueba de rendimiento"
+],
+[
+"b",
+"Una prueba unitaria de una clase"
+],
+[
+"c",
+"Una prueba de usabilidad"
+],
+[
+"d",
+"Ninguna: los no funcionales no se trazan"
+]
+],
+"ans": "a",
+"exp": "Los no funcionales también se trazan, con su prueba específica."
+},
+{
+"txt": "Un elemento de diseño no aparece en ninguna fila de la matriz. ¿Qué puede indicar?",
+"short": "Diseño sin requisito",
+"opts": [
+[
+"a",
+"Algo que nadie ha pedido, o un requisito que falta por escribir"
+],
+[
+"b",
+"Que el diseño está terminado"
+],
+[
+"c",
+"Que sobra una prueba"
+],
+[
+"d",
+"Nada"
+]
+],
+"ans": "a",
+"exp": "La trazabilidad funciona en los dos sentidos: un diseño sin requisito también es una señal de alarma."
+}
+]
+}
+];
+function showTab(t){ TABS.forEach(x=>{document.getElementById('tab-'+x.id).setAttribute('aria-selected',x.id===t);document.getElementById('p-'+x.id).hidden=x.id!==t;}); }
+TABS.forEach(t=>document.getElementById('tab-'+t.id).addEventListener('click',()=>showTab(t.id)));
+{ const h=(location.hash||'').slice(1); if(TABS.some(t=>t.id===h)) showTab(h); }
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function makeQuiz(root, cfg, tema){
+  const items=cfg.items, mname=cfg.mname;
+  let order=[], idx=0, score=0, fails=[], answered=false, retrying=false, shown=[];
+  const iid=it=>String(items.indexOf(it)+1).padStart(2,'0');
+  const optsOf=it=>it.opts||cfg.opts;
+  const nameOf=(it,k)=>(optsOf(it).find(o=>o[0]===k)||[k,k])[1];
+  root.innerHTML=`${cfg.ctx?`<p class="ctx">${cfg.ctx}</p>`:''}<div><div class="progress"><span class="pos"></span><span class="sc"></span></div><div class="bar" aria-hidden="true"><i></i></div></div><section class="card" aria-live="polite"></section>`;
+  const card=root.querySelector('.card');
+  function prog(){ const done=Math.min(idx+(answered?1:0),order.length);
+    root.querySelector('.pos').textContent= idx<order.length?`Ejercicio ${idx+1} de ${order.length}`:`${order.length} de ${order.length}`;
+    root.querySelector('.sc').textContent=`Aciertos: ${score}`;
+    root.querySelector('.bar i').style.width=(100*done/order.length)+'%'; }
+  function start(list){ retrying=!!list; order=shuffle((list||items).slice()); idx=0; score=0; fails=[]; render(); }
+  function render(){ answered=false; if(idx>=order.length) return summary(); const it=order[idx];
+    shown= it.opts ? shuffle(it.opts.slice()) : cfg.opts;
+    card.innerHTML=`<p class="scen">${it.txt}</p>${it.code?`<pre class="code">${esc(it.code)}</pre>`:''}
+      <p class="q">${it.q||cfg.q}</p>
+      <div class="opts${cfg.stack||it.stack?' stack':''}">${shown.map(([k,n])=>`<button type="button" class="opt" data-k="${k}">${n}</button>`).join('')}</div>
+      <div class="fb" hidden></div>`;
+    card.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>answer(b.dataset.k))); prog(); if(window.isMark) isMark(); }
+  function answer(k){ if(answered) return; answered=true; const it=order[idx];
+    const right=k===it.ans, alt=!right&&(it.alt||[]).includes(k), ok=right||alt;
+    if(ok) score++; else fails.push({it,k});
+    if(retrying){ if(window.isRetry) isRetry(tema,mname,iid(it),ok); }
+    else if(window.isMetric) isMetric(tema,mname,iid(it),ok,right?null:k);
+    card.querySelectorAll('.opt').forEach(b=>{ b.disabled=true; if(b.dataset.k===it.ans) b.classList.add('ok'); else if(b.dataset.k===k) b.classList.add(alt?'warn':'ko'); });
+    const fb=card.querySelector('.fb'); const last=idx===order.length-1;
+    const v= right?['ok','Correcto']: alt?['warn',`Aceptable. Lo más preciso: ${nameOf(it,it.ans)}`]:['ko',`No. Es ${nameOf(it,it.ans)}`];
+    fb.innerHTML=`<div class="verdict ${v[0]}">${v[1]}</div><p class="exp">${it.exp}</p><div class="row"><button type="button" class="btn">${last?'Ver resultado':'Siguiente'}</button></div>`;
+    fb.hidden=false; prog(); if(window.isReportLink) fb.insertAdjacentHTML('beforeend',isReportLink(tema,mname,iid(it)));
+    const nx=fb.querySelector('.btn'); nx.addEventListener('click',()=>{idx++;render();}); nx.focus({preventScroll:true}); }
+  function summary(){ prog(); if(!retrying && window.isEnd) isEnd(tema,mname,score/order.length);
+    card.innerHTML=`<div><span class="big">${score}</span><span class="muted"> de ${order.length}</span></div>
+      ${fails.length?`<ul class="fails">${fails.map(f=>`<li>${f.it.short||f.it.txt}<br>Elegiste ${nameOf(f.it,f.k)}; era <b>${nameOf(f.it,f.it.ans)}</b>.</li>`).join('')}</ul>`:'<p class="exp">Sin fallos. Repite para verlos en otro orden.</p>'}
+      <div class="row">${fails.length?'<button type="button" class="btn" data-a="retry">Repetir los fallos</button>':''}<button type="button" class="btn ${fails.length?'ghost':''}" data-a="again">Empezar de nuevo</button></div>`;
+    card.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>b.dataset.a==='retry'?start(fails.map(f=>f.it)):start()));
+  }
+  start();
+}
+TABS.forEach(t=>makeQuiz(document.getElementById('p-'+t.id), t, "t2"));
+</script>
+</body>
+</html>

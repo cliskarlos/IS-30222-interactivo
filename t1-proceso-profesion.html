@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proceso y profesión · IS 30222</title>
+<meta name="description" content="Atributos de calidad, actividades del proceso, modelos de proceso, ágil y DevOps, y código generado por IA con fallos.">
+<meta name="author" content="Carlos Marín Lora">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+/* Layout: una columna con pestañas; cada pestaña es una ronda de ejercicios autocorregibles con explicación */
+:root{
+  --bg:#FAF9FC; --surface:#FFFFFF; --fg:#17131D; --muted:#675F72; --line:#E2DCEA;
+  --plum:#611BB8; --on-plum:#FFFFFF; --tint:#EEE8F7;
+  --ok:#1D7148; --ok-bg:#E4F3EA; --ko:#B3261E; --ko-bg:#FBE9E7; --warn:#8A5A00; --warn-bg:#FBF0D9;
+  --font:'Roboto',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Roboto Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131017; --surface:#1C1822; --fg:#ECE8F2; --muted:#A49CAF; --line:#342D3E;
+  --plum:#B892F2; --on-plum:#160F20; --tint:#2A2137;
+  --ok:#7DD8A8; --ok-bg:#15301F; --ko:#F39A92; --ko-bg:#3B1B19; --warn:#F0C46A; --warn-bg:#3A2C0F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131017; --surface:#1C1822; --fg:#ECE8F2; --muted:#A49CAF; --line:#342D3E;
+  --plum:#B892F2; --on-plum:#160F20; --tint:#2A2137;
+  --ok:#7DD8A8; --ok-bg:#15301F; --ko:#F39A92; --ko-bg:#3B1B19; --warn:#F0C46A; --warn-bg:#3A2C0F; color-scheme:dark}
+
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--plum)}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.1;margin:4px 0 8px;font-weight:700;text-wrap:balance}
+h2{font-size:20px;margin:0;text-wrap:balance}
+h3{font-size:15px;margin:0;font-weight:500}
+.intro,.muted{color:var(--muted);margin:0;max-width:62ch}
+code{font-family:var(--mono);font-size:.9em;background:var(--tint);padding:1px 5px;border-radius:4px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{font:inherit;font-size:15px;padding:10px 14px;border:0;background:none;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--plum);border-bottom-color:var(--plum);font-weight:500}
+.panel{display:flex;flex-direction:column;gap:16px}
+.progress{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--plum);width:0;transition:width .25s}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.scen{font-size:17px;margin:0;text-wrap:pretty}
+pre.code{margin:0;font-family:var(--mono);font-size:13.5px;line-height:1.6;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto}
+.q{font-size:14px;color:var(--muted);margin:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.opt{font:inherit;font-size:15px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.opt b{font-family:var(--mono);font-weight:500;color:var(--plum);margin-right:6px}
+.opt:hover:not(:disabled){border-color:var(--plum)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)} .opt.ok b{color:inherit}
+.opt.ko{background:var(--ko-bg);border-color:var(--ko);color:var(--ko)} .opt.ko b{color:inherit}
+.fb{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.verdict{font-weight:700}
+.verdict.ok{color:var(--ok)} .verdict.ko{color:var(--ko)}
+.exp{margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-size:15px;font-weight:500;padding:9px 16px;border-radius:10px;border:1px solid var(--plum);background:var(--plum);color:var(--on-plum);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--plum)}
+button:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+.big{font-size:44px;font-weight:700;color:var(--plum);font-variant-numeric:tabular-nums;line-height:1}
+.fails{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.fails li{font-size:14px;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.fails b{color:var(--plum);font-weight:500}
+
+table.trace{border-collapse:collapse;font-family:var(--mono);font-size:13.5px;font-variant-numeric:tabular-nums;width:100%}
+.trace th,.trace td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.trace th{font-family:var(--font);font-weight:500;color:var(--muted);font-size:13px}
+.trace td.chg{color:var(--plum);font-weight:500}
+.trace-wrap{overflow-x:auto}
+.result{padding:12px 14px;border-radius:10px;font-size:15px}
+.result.ok{background:var(--ok-bg);color:var(--ok)} .result.ko{background:var(--ko-bg);color:var(--ko)}
+.foot{font-size:13px;color:var(--muted);margin:0}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+.opt.warn{background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}
+.verdict.warn{color:var(--warn)}
+.card table.mini{border-collapse:collapse;font-size:14px;margin-top:10px;width:100%}
+.card table.mini th,.card table.mini td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.card table.mini th{color:var(--muted);font-weight:500;font-size:13px}
+.opts.stack{grid-template-columns:1fr}
+.ctx{font-size:13px;color:var(--muted);margin:0;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="site" aria-label="Navegación"><a href="index.html">← Ingeniería del Software · Material interactivo</a><span>EUPT · Universidad de Zaragoza</span></nav>
+  <header>
+    <div class="eyebrow">IS 30222 · Tema 1 · Introducción</div>
+    <h1>Proceso y profesión</h1>
+    <p class="intro">La ingeniería del software es tomar decisiones con un proceso, no solo programar. Aquí practicas los atributos de calidad, el proceso y sus modelos, el vocabulario ágil y DevOps, y a revisar con lupa el código que genera una IA.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Bloque">
+    <button role="tab" id="tab-calidad" aria-controls="p-calidad" aria-selected="true">Calidad</button>
+    <button role="tab" id="tab-actividades" aria-controls="p-actividades" aria-selected="false">Actividades del proceso</button>
+    <button role="tab" id="tab-modelos" aria-controls="p-modelos" aria-selected="false">Modelo de proceso</button>
+    <button role="tab" id="tab-agil" aria-controls="p-agil" aria-selected="false">Ágil y DevOps</button>
+    <button role="tab" id="tab-ia" aria-controls="p-ia" aria-selected="false">Revisa el código de la IA</button>
+    <button role="tab" id="tab-vf" aria-controls="p-vf" aria-selected="false">¿Verdadero o falso?</button>
+  </div>
+
+  <section class="panel" id="p-calidad" role="tabpanel" aria-labelledby="tab-calidad"></section>
+  <section class="panel" id="p-actividades" role="tabpanel" aria-labelledby="tab-actividades" hidden></section>
+  <section class="panel" id="p-modelos" role="tabpanel" aria-labelledby="tab-modelos" hidden></section>
+  <section class="panel" id="p-agil" role="tabpanel" aria-labelledby="tab-agil" hidden></section>
+  <section class="panel" id="p-ia" role="tabpanel" aria-labelledby="tab-ia" hidden></section>
+  <section class="panel" id="p-vf" role="tabpanel" aria-labelledby="tab-vf" hidden></section>
+
+  <p class="foot">Ingeniería del Software · Grado en Ingeniería Informática · EUPT. Los aciertos y fallos se cuentan de forma anónima y agregada, sin cookies ni datos personales.</p>
+  <footer class="site"><p>© 2026 Carlos Marín Lora. Material publicado con licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license">CC BY-NC-SA 4.0</a>.</p><p><a href="index.html#creditos">Créditos y cómo citar</a></p></footer>
+</div>
+<script src="assets/metricas.js"></script>
+<script>
+const TABS=[
+{
+"id": "calidad",
+"mname": "calidad",
+"q": "¿A qué atributo de calidad se refiere?",
+"opts": [
+[
+"rend",
+"Rendimiento"
+],
+[
+"usab",
+"Usabilidad"
+],
+[
+"fiab",
+"Fiabilidad"
+],
+[
+"seg",
+"Seguridad"
+],
+[
+"mant",
+"Mantenibilidad"
+],
+[
+"port",
+"Portabilidad"
+]
+],
+"items": [
+{
+"txt": "La app de citas de un centro de salud tiene que seguir funcionando aunque se caiga uno de sus dos servidores.",
+"ans": "fiab",
+"exp": "Que el sistema funcione sin fallar y esté disponible es fiabilidad. Es un atributo externo: lo nota el usuario."
+},
+{
+"txt": "Cambiar cómo se calculan las tarifas lleva medio día y no dos semanas, porque cada regla está en un único sitio del código.",
+"ans": "mant",
+"exp": "Lo fácil que es entender y modificar el software es mantenibilidad. Es un atributo interno: lo nota quien desarrolla, no el usuario."
+},
+{
+"txt": "El buscador del catálogo devuelve resultados en menos de medio segundo.",
+"ans": "rend",
+"exp": "Tiempo de respuesta y uso de recursos son rendimiento (eficiencia). Externo."
+},
+{
+"txt": "Una persona mayor consigue pedir cita a la primera, sin ayuda.",
+"ans": "usab",
+"exp": "Lo fácil que es aprender y usar el sistema es usabilidad. Externo."
+},
+{
+"txt": "Nadie que no sea el titular puede ver el historial de compras de una cuenta.",
+"ans": "seg",
+"exp": "Proteger los datos frente a accesos no autorizados es seguridad. Externo."
+},
+{
+"txt": "La misma aplicación se lleva de Windows a Linux cambiando solo el módulo que accede a los ficheros.",
+"ans": "port",
+"exp": "Poder llevar el software a otro entorno con poco esfuerzo es portabilidad. Es un atributo interno."
+},
+{
+"txt": "Tras una actualización, la app del banco tarda ocho segundos en abrir.",
+"ans": "rend",
+"exp": "Es un problema de rendimiento: el tiempo de respuesta ha empeorado."
+},
+{
+"txt": "Los mensajes de error dicen qué ha pasado y cómo arreglarlo.",
+"ans": "usab",
+"exp": "Ayudar al usuario a entender y resolver lo que pasa es usabilidad."
+}
+]
+},
+{
+"id": "actividades",
+"mname": "actividades",
+"q": "¿A qué actividad marco del proceso pertenece?",
+"opts": [
+[
+"esp",
+"Especificación"
+],
+[
+"dis",
+"Diseño e implementación"
+],
+[
+"val",
+"Validación"
+],
+[
+"evo",
+"Evolución"
+]
+],
+"items": [
+{
+"txt": "Adaptar la app a la nueva versión del sistema operativo un año después de entregarla.",
+"ans": "evo",
+"exp": "Cambiar el software ya entregado para que siga siendo útil es evolución. Recuerda: el software no se desgasta, pero envejece si no evoluciona con su entorno."
+},
+{
+"txt": "Decidir que el sistema tendrá un servidor central y una app móvil.",
+"ans": "dis",
+"exp": "Decidir la estructura del sistema es diseño."
+},
+{
+"txt": "Organizar un taller con los repartidores para saber qué necesitan.",
+"ans": "esp",
+"exp": "Averiguar y documentar qué debe hacer el sistema es especificación."
+},
+{
+"txt": "Comprobar con el cliente, antes de entregar, que el sistema hace lo que pidió.",
+"ans": "val",
+"exp": "Comprobar que el sistema cumple lo que se necesita es validación."
+},
+{
+"txt": "Programar el módulo de facturación.",
+"ans": "dis",
+"exp": "Construir el software forma parte de diseño e implementación."
+},
+{
+"txt": "Añadir una función nueva que pide el cliente después de la entrega.",
+"ans": "evo",
+"exp": "Cualquier cambio sobre el sistema entregado es evolución."
+},
+{
+"txt": "Redactar el documento de requisitos.",
+"ans": "esp",
+"exp": "Documentar qué debe hacer el sistema es especificación."
+},
+{
+"txt": "Ejecutar los casos de prueba del módulo de pagos.",
+"ans": "val",
+"exp": "Probar es parte de la validación."
+}
+]
+},
+{
+"id": "modelos",
+"mname": "modelos",
+"q": "¿Qué modelo de proceso encaja mejor?",
+"opts": [
+[
+"casc",
+"Cascada"
+],
+[
+"inc",
+"Incremental"
+],
+[
+"evol",
+"Evolutivo / prototipos"
+],
+[
+"esp",
+"Espiral"
+]
+],
+"items": [
+{
+"txt": "Migrar la nómina de una empresa a un sistema nuevo con las mismas reglas, documentadas y estables.",
+"ans": "casc",
+"exp": "Requisitos estables y conocidos: la cascada es simple y deja todo documentado. Su punto débil, los cambios tardíos caros, aquí no preocupa."
+},
+{
+"txt": "Una ONG no sabe bien cómo quiere gestionar a sus voluntarios y necesita ver algo funcionando para decidir.",
+"ans": "evol",
+"alt": [
+"inc"
+],
+"exp": "Hay incertidumbre y se aprende enseñando algo al cliente: evolutivo o prototipos. Riesgo a vigilar: convertir el prototipo en el producto sin rehacerlo bien."
+},
+{
+"txt": "El software de control de una presa, con riesgos técnicos importantes que hay que ir despejando.",
+"ans": "esp",
+"exp": "Espiral: cada vuelta empieza analizando los riesgos. Encaja en proyectos grandes y con mucho riesgo."
+},
+{
+"txt": "Una app de reservas que se quiere sacar primero con lo básico y después ir sumando pagos, valoraciones y avisos.",
+"ans": "inc",
+"exp": "Entregar por partes que van sumando funcionalidad es incremental: el cliente usa pronto una versión útil."
+},
+{
+"txt": "El software de señalización de una línea de tren: requisitos cerrados por normativa y certificación al final.",
+"ans": "casc",
+"exp": "Requisitos fijos y una certificación que exige documentación completa: un modelo dirigido por plan como la cascada."
+},
+{
+"txt": "Un comercio pide \"una web para mi negocio\", pero no sabrá lo que quiere hasta verla.",
+"ans": "evol",
+"exp": "El cliente aprende viendo: prototipos."
+},
+{
+"txt": "Un proyecto grande y caro con una tecnología nueva para el equipo; cada iteración empieza evaluando qué puede salir mal.",
+"ans": "esp",
+"exp": "Iterar guiado por el análisis de riesgos es la idea central del espiral."
+},
+{
+"txt": "El ayuntamiento quiere tener ya la parte de pedir cita y, meses después, la de pagar tasas.",
+"ans": "inc",
+"exp": "Versiones sucesivas que suman funcionalidad: incremental."
+}
+]
+},
+{
+"id": "agil",
+"mname": "agil",
+"q": "Elige la respuesta.",
+"stack": true,
+"opts": [
+[
+"a",
+"a"
+],
+[
+"b",
+"b"
+]
+],
+"items": [
+{
+"txt": "Según el manifiesto ágil, ¿qué se valora más que la documentación exhaustiva?",
+"short": "Manifiesto ágil frente a documentación exhaustiva",
+"opts": [
+[
+"a",
+"Software funcionando"
+],
+[
+"b",
+"Procesos y herramientas"
+],
+[
+"c",
+"Negociación de contratos"
+],
+[
+"d",
+"Seguir un plan"
+]
+],
+"ans": "a",
+"exp": "Los cuatro valores: individuos e interacciones sobre procesos y herramientas; software funcionando sobre documentación exhaustiva; colaboración con el cliente sobre negociación de contratos; respuesta al cambio sobre seguir un plan."
+},
+{
+"txt": "Un equipo integra sus cambios varias veces al día y cada vez se compila y se ejecutan las pruebas automáticamente. ¿Cómo se llama?",
+"short": "Integrar y probar a menudo",
+"opts": [
+[
+"a",
+"Integración continua"
+],
+[
+"b",
+"Despliegue continuo"
+],
+[
+"c",
+"Control de versiones"
+],
+[
+"d",
+"Scrum"
+]
+],
+"ans": "a",
+"exp": "Integración continua: integrar y probar a menudo para detectar los fallos cuando aún son baratos."
+},
+{
+"txt": "Además, cada cambio que pasa las pruebas llega solo a producción. ¿Cómo se llama?",
+"short": "Llevar a producción automáticamente",
+"opts": [
+[
+"a",
+"Integración continua"
+],
+[
+"b",
+"Despliegue continuo"
+],
+[
+"c",
+"Kanban"
+],
+[
+"d",
+"Regresión"
+]
+],
+"ans": "b",
+"exp": "El despliegue continuo va un paso más allá de la integración continua: lleva a producción de forma automática lo que pasa las pruebas."
+},
+{
+"txt": "¿Cuál es el orden de las etapas de un pipeline?",
+"short": "Orden del pipeline",
+"opts": [
+[
+"a",
+"Commit → Build → Test → Deploy"
+],
+[
+"b",
+"Build → Commit → Test → Deploy"
+],
+[
+"c",
+"Commit → Test → Build → Deploy"
+],
+[
+"d",
+"Test → Commit → Deploy → Build"
+]
+],
+"ans": "a",
+"exp": "Se sube el cambio (commit), se construye (build), se prueba (test) y, si todo va bien, se despliega (deploy)."
+},
+{
+"txt": "El software de un marcapasos, que debe certificarse. ¿Qué enfoque encaja?",
+"short": "Marcapasos que debe certificarse",
+"opts": [
+[
+"a",
+"Ágil"
+],
+[
+"b",
+"Dirigido por plan"
+]
+],
+"ans": "b",
+"exp": "La certificación exige rigor y documentación: dirigido por plan, aunque puede tener iteraciones controladas. Ágil y plan no son blanco o negro: depende del proyecto."
+},
+{
+"txt": "La app de una startup que cambia cada dos semanas según lo que dicen sus usuarios. ¿Qué enfoque encaja?",
+"short": "Startup que cambia cada dos semanas",
+"opts": [
+[
+"a",
+"Ágil"
+],
+[
+"b",
+"Dirigido por plan"
+]
+],
+"ans": "a",
+"exp": "Requisitos que cambian y feedback real frecuente: ágil."
+},
+{
+"txt": "Dos personas editan a la vez el mismo fichero del proyecto. ¿Qué evita que una pise el trabajo de la otra?",
+"short": "Dos personas editan el mismo fichero",
+"opts": [
+[
+"a",
+"El control de versiones (git)"
+],
+[
+"b",
+"La integración continua"
+],
+[
+"c",
+"Un tablero Kanban"
+],
+[
+"d",
+"Hacer copias en un USB"
+]
+],
+"ans": "a",
+"exp": "Git guarda el historial y permite fusionar los cambios de ambos, avisando si chocan, en vez de que uno sobrescriba al otro."
+},
+{
+"txt": "Un tablero con columnas Por hacer, En curso y Hecho, y un límite de tareas en curso a la vez. ¿Qué es?",
+"short": "Tablero con límite de tareas en curso",
+"opts": [
+[
+"a",
+"Kanban"
+],
+[
+"b",
+"Scrum"
+],
+[
+"c",
+"Cascada"
+],
+[
+"d",
+"Espiral"
+]
+],
+"ans": "a",
+"exp": "Kanban se centra en el flujo de trabajo visible y en limitar el trabajo en curso. Scrum trabaja por sprints con roles y backlog. Se ve a fondo en Proyecto Software."
+},
+{
+"txt": "Trabajo en iteraciones de dos semanas, con un backlog priorizado y roles definidos. ¿Qué es?",
+"short": "Iteraciones de dos semanas con backlog",
+"opts": [
+[
+"a",
+"Kanban"
+],
+[
+"b",
+"Scrum"
+],
+[
+"c",
+"Cascada"
+],
+[
+"d",
+"DevOps"
+]
+],
+"ans": "b",
+"exp": "Sprints, backlog y roles son el vocabulario de Scrum."
+}
+]
+},
+{
+"id": "ia",
+"mname": "ia",
+"q": "¿Con qué entrada falla?",
+"opts": [
+[
+"a",
+"a"
+],
+[
+"b",
+"b"
+]
+],
+"items": [
+{
+"txt": "Especificación: <i>se aprueba con un 5 o más</i>. Una IA ha generado esto:",
+"short": "aprobado(nota)",
+"code": "def aprobado(nota):\n    return nota > 5",
+"opts": [
+[
+"a",
+"nota = 4.9"
+],
+[
+"b",
+"nota = 5"
+],
+[
+"c",
+"nota = 7"
+],
+[
+"d",
+"nota = 10"
+]
+],
+"ans": "b",
+"exp": "Con 5 devuelve False y debería aprobar: hace falta <code>&gt;=</code>. El código parece correcto y pasa casi todas las pruebas; el fallo está justo en el límite."
+},
+{
+"txt": "Especificación: <i>devuelve el mayor valor de la lista</i>.",
+"short": "maximo(lista)",
+"code": "def maximo(lista):\n    m = 0\n    for x in lista:\n        if x > m:\n            m = x\n    return m",
+"opts": [
+[
+"a",
+"[3, 8, 2]"
+],
+[
+"b",
+"[0, 0]"
+],
+[
+"c",
+"[-4, -2, -9]"
+],
+[
+"d",
+"[5]"
+]
+],
+"ans": "c",
+"exp": "Con todos los valores negativos devuelve 0, que ni siquiera está en la lista. El máximo debe empezar con el primer elemento, no con 0."
+},
+{
+"txt": "Especificación: <i>un año es bisiesto si es divisible entre 4, salvo los divisibles entre 100 que no lo son entre 400</i>.",
+"short": "es_bisiesto(a)",
+"code": "def es_bisiesto(a):\n    return a % 4 == 0",
+"opts": [
+[
+"a",
+"2024"
+],
+[
+"b",
+"2023"
+],
+[
+"c",
+"1900"
+],
+[
+"d",
+"2000"
+]
+],
+"ans": "c",
+"exp": "1900 es divisible entre 4 pero no es bisiesto (es divisible entre 100 y no entre 400). Falta parte de la regla: es código que falta, y eso no se ve leyendo lo que hay."
+},
+{
+"txt": "Especificación: <i>el precio final nunca puede ser negativo</i>.",
+"short": "precio_final(precio, cupon)",
+"code": "def precio_final(precio, cupon):\n    return precio - cupon",
+"opts": [
+[
+"a",
+"precio 20, cupón 5"
+],
+[
+"b",
+"precio 10, cupón 10"
+],
+[
+"c",
+"precio 5, cupón 10"
+],
+[
+"d",
+"precio 0, cupón 0"
+]
+],
+"ans": "c",
+"exp": "Con un cupón mayor que el precio sale −5. La IA no conoce la regla de negocio si no está en el código que tiene delante: quien firma el código es quien debe comprobarla."
+}
+]
+},
+{
+"id": "vf",
+"mname": "vf",
+"q": "¿Verdadero o falso?",
+"opts": [
+[
+"v",
+"Verdadero"
+],
+[
+"f",
+"Falso"
+]
+],
+"items": [
+{
+"txt": "El software no se desgasta con el uso, pero envejece.",
+"ans": "v",
+"exp": "Envejece porque su entorno cambia (sistema operativo, librerías, necesidades) y porque cada cambio mal hecho lo degrada."
+},
+{
+"txt": "Si un programa funciona, ya se ha hecho ingeniería del software.",
+"ans": "f",
+"exp": "Programar es una parte. La ingeniería del software añade proceso, calidad, gestión y mantenimiento, dentro de un coste y un plazo."
+},
+{
+"txt": "En cascada, un cambio de requisitos al final del proyecto sale barato.",
+"ans": "f",
+"exp": "Es justo su punto débil: hay que volver atrás por muchas fases."
+},
+{
+"txt": "Un buen proceso no garantiza un buen producto, pero ayuda a conseguirlo.",
+"ans": "v",
+"exp": "Calidad de proceso y calidad de producto van unidas, aunque una no asegura la otra."
+},
+{
+"txt": "La mantenibilidad es un atributo de calidad externo.",
+"ans": "f",
+"exp": "Es interno: la percibe quien desarrolla, no el usuario."
+},
+{
+"txt": "Una aplicación hecha para una única clínica es software a medida.",
+"ans": "v",
+"exp": "A medida: para un cliente concreto. Genérico o de producto: para muchos clientes."
+},
+{
+"txt": "Si una IA ha generado el código, quien lo entrega ya no es responsable de lo que hace.",
+"ans": "f",
+"exp": "La IA es una herramienta. Quien entrega el código responde de él y tiene que entenderlo y validarlo."
+},
+{
+"txt": "En el modelo evolutivo existe el riesgo de convertir el prototipo en el producto final sin rehacerlo.",
+"ans": "v",
+"exp": "Un prototipo se hace para aprender, con atajos; llevarlo a producción tal cual arrastra esos atajos."
+},
+{
+"txt": "La integración continua consiste en desplegar a producción una vez al mes.",
+"ans": "f",
+"exp": "Consiste en integrar y probar los cambios a menudo, varias veces al día si se puede."
+}
+]
+}
+];
+function showTab(t){ TABS.forEach(x=>{document.getElementById('tab-'+x.id).setAttribute('aria-selected',x.id===t);document.getElementById('p-'+x.id).hidden=x.id!==t;}); }
+TABS.forEach(t=>document.getElementById('tab-'+t.id).addEventListener('click',()=>showTab(t.id)));
+{ const h=(location.hash||'').slice(1); if(TABS.some(t=>t.id===h)) showTab(h); }
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function makeQuiz(root, cfg, tema){
+  const items=cfg.items, mname=cfg.mname;
+  let order=[], idx=0, score=0, fails=[], answered=false, retrying=false, shown=[];
+  const iid=it=>String(items.indexOf(it)+1).padStart(2,'0');
+  const optsOf=it=>it.opts||cfg.opts;
+  const nameOf=(it,k)=>(optsOf(it).find(o=>o[0]===k)||[k,k])[1];
+  root.innerHTML=`${cfg.ctx?`<p class="ctx">${cfg.ctx}</p>`:''}<div><div class="progress"><span class="pos"></span><span class="sc"></span></div><div class="bar" aria-hidden="true"><i></i></div></div><section class="card" aria-live="polite"></section>`;
+  const card=root.querySelector('.card');
+  function prog(){ const done=Math.min(idx+(answered?1:0),order.length);
+    root.querySelector('.pos').textContent= idx<order.length?`Ejercicio ${idx+1} de ${order.length}`:`${order.length} de ${order.length}`;
+    root.querySelector('.sc').textContent=`Aciertos: ${score}`;
+    root.querySelector('.bar i').style.width=(100*done/order.length)+'%'; }
+  function start(list){ retrying=!!list; order=shuffle((list||items).slice()); idx=0; score=0; fails=[]; render(); }
+  function render(){ answered=false; if(idx>=order.length) return summary(); const it=order[idx];
+    shown= it.opts ? shuffle(it.opts.slice()) : cfg.opts;
+    card.innerHTML=`<p class="scen">${it.txt}</p>${it.code?`<pre class="code">${esc(it.code)}</pre>`:''}
+      <p class="q">${it.q||cfg.q}</p>
+      <div class="opts${cfg.stack||it.stack?' stack':''}">${shown.map(([k,n])=>`<button type="button" class="opt" data-k="${k}">${n}</button>`).join('')}</div>
+      <div class="fb" hidden></div>`;
+    card.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>answer(b.dataset.k))); prog(); if(window.isMark) isMark(); }
+  function answer(k){ if(answered) return; answered=true; const it=order[idx];
+    const right=k===it.ans, alt=!right&&(it.alt||[]).includes(k), ok=right||alt;
+    if(ok) score++; else fails.push({it,k});
+    if(retrying){ if(window.isRetry) isRetry(tema,mname,iid(it),ok); }
+    else if(window.isMetric) isMetric(tema,mname,iid(it),ok,right?null:k);
+    card.querySelectorAll('.opt').forEach(b=>{ b.disabled=true; if(b.dataset.k===it.ans) b.classList.add('ok'); else if(b.dataset.k===k) b.classList.add(alt?'warn':'ko'); });
+    const fb=card.querySelector('.fb'); const last=idx===order.length-1;
+    const v= right?['ok','Correcto']: alt?['warn',`Aceptable. Lo más preciso: ${nameOf(it,it.ans)}`]:['ko',`No. Es ${nameOf(it,it.ans)}`];
+    fb.innerHTML=`<div class="verdict ${v[0]}">${v[1]}</div><p class="exp">${it.exp}</p><div class="row"><button type="button" class="btn">${last?'Ver resultado':'Siguiente'}</button></div>`;
+    fb.hidden=false; prog(); if(window.isReportLink) fb.insertAdjacentHTML('beforeend',isReportLink(tema,mname,iid(it)));
+    const nx=fb.querySelector('.btn'); nx.addEventListener('click',()=>{idx++;render();}); nx.focus({preventScroll:true}); }
+  function summary(){ prog(); if(!retrying && window.isEnd) isEnd(tema,mname,score/order.length);
+    card.innerHTML=`<div><span class="big">${score}</span><span class="muted"> de ${order.length}</span></div>
+      ${fails.length?`<ul class="fails">${fails.map(f=>`<li>${f.it.short||f.it.txt}<br>Elegiste ${nameOf(f.it,f.k)}; era <b>${nameOf(f.it,f.it.ans)}</b>.</li>`).join('')}</ul>`:'<p class="exp">Sin fallos. Repite para verlos en otro orden.</p>'}
+      <div class="row">${fails.length?'<button type="button" class="btn" data-a="retry">Repetir los fallos</button>':''}<button type="button" class="btn ${fails.length?'ghost':''}" data-a="again">Empezar de nuevo</button></div>`;
+    card.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>b.dataset.a==='retry'?start(fails.map(f=>f.it)):start()));
+  }
+  start();
+}
+TABS.forEach(t=>makeQuiz(document.getElementById('p-'+t.id), t, "t1"));
+</script>
+</body>
+</html>

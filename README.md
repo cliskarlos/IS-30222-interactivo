@@ -7,7 +7,12 @@ abriendo `index.html`, sin servidor, sin dependencias externas salvo el contador
 
 | Página | Tema |
 |---|---|
+| `t1-proceso-profesion.html` | T1 · Introducción |
 | `t2-clasificador-requisitos.html` | T2 · Requisitos |
+| `t2-capturar-requisitos.html` | T2 · Requisitos |
+| `t3-que-diagrama.html` | T3 · Análisis |
+| `t4-arquitectura.html` | T4 · Diseño |
+| `t5-fundamentos-pruebas.html` | T5 · Pruebas |
 | `t3-relaciones-uml.html` | T3 · Análisis |
 | `t3-constructor-clases.html` | T3 · Análisis |
 | `t3-taller-estados.html` | T3 · Análisis |
