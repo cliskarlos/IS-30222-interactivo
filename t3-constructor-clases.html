@@ -101,7 +101,7 @@ select.ok{border-color:var(--ok);background:var(--ok-bg)} select.ko{border-color
 
   <section class="card" id="step2" hidden>
     <div class="step">Paso 2 de 2 · Relaciones y multiplicidades</div>
-    <p class="muted narrow">Partimos de las clases correctas. Para cada par decide si hay relación y de qué tipo. Si es una asociación, agregación o composición, indica también las multiplicidades (<code class="mono">*</code> equivale a 0..*).</p>
+    <p class="muted narrow">Partimos de las clases correctas. Para cada par decide si hay relación y de qué tipo. Si es una asociación, agregación o composición, indica también las multiplicidades.</p>
     <div class="work">
       <div class="pairs" id="pairs"></div>
       <div class="canvas-wrap">
@@ -123,7 +123,7 @@ select.ok{border-color:var(--ok);background:var(--ok-bg)} select.ko{border-color
 <script src="assets/metricas.js"></script>
 <script>
 const TYPES={asoc:'Asociación',agr:'Agregación',comp:'Composición',gen:'Generalización',none:'Ninguna relación directa'};
-const BASEM=['1','0..1','*','1..*'];
+const BASEM=['1','0..1','0..*','1..*'];
 
 const SCEN={
  tele:{label:'Teleconsulta rural',
@@ -141,15 +141,15 @@ const SCEN={
   classes:{Paciente:[55,40],Cita:[215,40],Consultorio:[375,40],HistoriaClinica:[55,150],Anotacion:[215,150],Profesional:[375,150],Medico:[215,265],Enfermero:[375,265]},
   abstract:['Profesional'],
   pairs:[
-   {a:'Paciente',b:'Cita',ans:'asoc',mA:['1'],mB:['*'],x:'Una cita es de un paciente; un paciente puede tener muchas citas o ninguna todavía. No hay todo-parte.'},
-   {a:'Profesional',b:'Cita',ans:'asoc',mA:['1'],mB:['*'],x:'Cada cita es con un profesional; un profesional atiende muchas citas.'},
+   {a:'Paciente',b:'Cita',ans:'asoc',mA:['1'],mB:['0..*'],x:'Una cita es de un paciente; un paciente puede tener muchas citas o ninguna todavía. No hay todo-parte.'},
+   {a:'Profesional',b:'Cita',ans:'asoc',mA:['1'],mB:['0..*'],x:'Cada cita es con un profesional; un profesional atiende muchas citas.'},
    {a:'Medico',b:'Profesional',ans:'gen',x:'"Los profesionales pueden ser médicos o enfermeros": Médico es un tipo de Profesional. Generalización hacia Profesional.'},
    {a:'Enfermero',b:'Profesional',ans:'gen',x:'Igual que Médico: Enfermero hereda de Profesional, que reúne lo común (nombre, número de colegiado).'},
-   {a:'Profesional',b:'Consultorio',ans:'asoc',alt:['agr'],mA:['1..*','*'],mB:['1'],x:'Cada profesional está en un solo consultorio, y en un consultorio trabajan varios. La agregación (el consultorio agrupa profesionales) es aceptable; la composición no, porque el profesional no desaparece con el consultorio.'},
+   {a:'Profesional',b:'Consultorio',ans:'asoc',alt:['agr'],mA:['1..*','0..*'],mB:['1'],x:'Cada profesional está en un solo consultorio, y en un consultorio trabajan varios. La agregación (el consultorio agrupa profesionales) es aceptable; la composición no, porque el profesional no desaparece con el consultorio.'},
    {a:'HistoriaClinica',b:'Paciente',ans:'asoc',alt:['comp'],mA:['1'],mB:['1'],x:'Uno a uno: cada paciente tiene una historia y cada historia es de un paciente. La composición es defendible si la historia no tiene sentido sin su paciente, aunque en la práctica la historia se conserva por ley.'},
-   {a:'Anotacion',b:'HistoriaClinica',ans:'comp',mA:['*'],mB:['1'],x:'La historia está "formada por" anotaciones que no existen fuera de ella: composición, con el rombo relleno en HistoriaClinica. Una historia nueva puede no tener anotaciones, de ahí el *.'},
-   {a:'Anotacion',b:'Profesional',ans:'asoc',mA:['*'],mB:['1'],x:'Cada anotación la firma un profesional; un profesional firma muchas anotaciones. Asociación.'},
-   {a:'Consultorio',b:'Cita',ans:'none',alt:['asoc'],mA:['1'],mB:['*'],x:'El consultorio de una cita ya se obtiene a través de su profesional. Una asociación directa duplicaría información y podría contradecirse; si la añades, que sea con un motivo.'}
+   {a:'Anotacion',b:'HistoriaClinica',ans:'comp',mA:['0..*'],mB:['1'],x:'La historia está "formada por" anotaciones que no existen fuera de ella: composición, con el rombo relleno en HistoriaClinica. Una historia nueva puede no tener anotaciones, de ahí el 0..*.'},
+   {a:'Anotacion',b:'Profesional',ans:'asoc',mA:['0..*'],mB:['1'],x:'Cada anotación la firma un profesional; un profesional firma muchas anotaciones. Asociación.'},
+   {a:'Consultorio',b:'Cita',ans:'none',alt:['asoc'],mA:['1'],mB:['0..*'],x:'El consultorio de una cita ya se obtiene a través de su profesional. Una asociación directa duplicaría información y podría contradecirse; si la añades, que sea con un motivo.'}
   ]},
  torneo:{label:'Torneos de videojuegos',
   text:'Una [asociación de estudiantes|asoc] organiza [torneos|Torneo] de [videojuegos|Juego]. Cada torneo es de un juego y tiene un [reglamento|regl] en PDF. Los [jugadores|Jugador] forman [equipos|Equipo] de entre 3 y 5 jugadores; cada jugador pertenece a un solo equipo, y uno de ellos es el [capitán|capitan]. Los equipos se inscriben en los torneos. Un torneo se organiza en [rondas|Ronda], y cada ronda está formada por [partidas|Partida] entre dos equipos. De cada partida se guardan el [resultado|resultado] y la [fecha|fecha]. Los torneos pueden ser de [liga|Liga] o de [eliminatoria|Eliminatoria].',
@@ -162,16 +162,16 @@ const SCEN={
   classes:{Juego:[215,40],Jugador:[375,40],Ronda:[55,150],Torneo:[215,150],Equipo:[375,150],Partida:[55,275],Liga:[165,275],Eliminatoria:[285,275]},
   abstract:['Torneo'],
   pairs:[
-   {a:'Torneo',b:'Juego',ans:'asoc',mA:['*'],mB:['1'],x:'Cada torneo es de un juego; un juego puede tener muchos torneos.'},
+   {a:'Torneo',b:'Juego',ans:'asoc',mA:['0..*'],mB:['1'],x:'Cada torneo es de un juego; un juego puede tener muchos torneos.'},
    {a:'Jugador',b:'Equipo',role:'miembros',off:-11,ans:'agr',alt:['asoc'],mA:['3..5'],mB:['1'],extra:['3..5'],x:'El equipo agrupa jugadores que existen por su cuenta: agregación (la asociación también es aceptable). El enunciado da la multiplicidad exacta, 3..5.'},
    {a:'Jugador',b:'Equipo',role:'capitán',off:11,ans:'asoc',mA:['1'],mB:['0..1'],x:'El capitán es un rol: una segunda asociación entre las mismas clases. Cada equipo tiene un capitán; un jugador es capitán de como mucho un equipo.'},
-   {a:'Equipo',b:'Torneo',ans:'asoc',mA:['*','1..*'],mB:['*'],x:'Los equipos se inscriben en torneos: muchos a muchos. Un equipo no es parte de un torneo, así que nada de rombos.'},
-   {a:'Ronda',b:'Torneo',ans:'comp',mA:['1..*','*'],mB:['1'],x:'Un torneo "se organiza en" rondas que no existen fuera de él: composición, rombo relleno en Torneo.'},
-   {a:'Partida',b:'Ronda',ans:'comp',mA:['1..*','*'],mB:['1'],x:'Cada ronda "está formada por" partidas exclusivas suyas: composición, rombo relleno en Ronda.'},
-   {a:'Partida',b:'Equipo',ans:'asoc',mA:['*'],mB:['2'],extra:['2'],x:'Cada partida enfrenta exactamente a dos equipos; un equipo juega muchas partidas.'},
+   {a:'Equipo',b:'Torneo',ans:'asoc',mA:['0..*','1..*'],mB:['0..*'],x:'Los equipos se inscriben en torneos: muchos a muchos. Un equipo no es parte de un torneo, así que nada de rombos.'},
+   {a:'Ronda',b:'Torneo',ans:'comp',mA:['1..*','0..*'],mB:['1'],x:'Un torneo "se organiza en" rondas que no existen fuera de él: composición, rombo relleno en Torneo.'},
+   {a:'Partida',b:'Ronda',ans:'comp',mA:['1..*','0..*'],mB:['1'],x:'Cada ronda "está formada por" partidas exclusivas suyas: composición, rombo relleno en Ronda.'},
+   {a:'Partida',b:'Equipo',ans:'asoc',mA:['0..*'],mB:['2'],extra:['2'],x:'Cada partida enfrenta exactamente a dos equipos; un equipo juega muchas partidas.'},
    {a:'Liga',b:'Torneo',ans:'gen',x:'Un torneo de liga es un tipo de torneo: generalización hacia Torneo.'},
    {a:'Eliminatoria',b:'Torneo',ans:'gen',x:'Igual que Liga: Eliminatoria hereda de Torneo.'},
-   {a:'Jugador',b:'Partida',ans:'none',mA:['*'],mB:['*'],x:'Qué jugadores juegan una partida se deduce de sus equipos. Una asociación directa sería redundante.'}
+   {a:'Jugador',b:'Partida',ans:'none',mA:['0..*'],mB:['0..*'],x:'Qué jugadores juegan una partida se deduce de sus equipos. Una asociación directa sería redundante.'}
   ]}
 };
 

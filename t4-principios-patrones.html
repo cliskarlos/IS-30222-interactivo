@@ -139,7 +139,7 @@ function showTab(t){ TABS.forEach(x=>{document.getElementById('tab-'+x).setAttri
 TABS.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>showTab(t)));
 { const h=(location.hash||'').slice(1); if(TABS.includes(h)) showTab(h); }
 
-const PRI_OPTS=[['S','Responsabilidad única'],['O','Abierto/cerrado'],['L','Sustitución de Liskov'],['I','Segregación de interfaces'],['D','Inversión de dependencias'],['DRY','No te repitas']];
+const PRI_OPTS=[['S','Responsabilidad única'],['O','Abierto/cerrado'],['L','Sustitución de Liskov'],['I','Segregación de interfaces'],['D','Inversión de dependencias'],['DRY','No te repitas'],['KISS','Mantenlo simple'],['YAGNI','No lo vas a necesitar']];
 const PRI=[
  {ans:'S',txt:'La clase del informe de una sesión calcula las métricas, maqueta el PDF y lo envía por correo.',
   code:`class InformeSesion {
@@ -181,7 +181,7 @@ class ImpresoraBasica implements Dispositivo {
   private MySqlReservas repo = new MySqlReservas();
   …
 }`,
-  exp:'Depende de un detalle concreto. Debería depender de una abstracción (RepositorioReservas) que se le pasa desde fuera; así se cambia de base de datos, o se prueba con un doble, sin tocar el servicio.'},
+  exp:'La lógica de negocio depende de un detalle concreto (MySQL). Debería depender de una abstracción, la interfaz RepositorioReservas, que MySqlReservas implementa: así se cambia de base de datos, o se prueba con un doble, sin tocar el servicio. Ojo: pasarle el repositorio desde fuera (inyección de dependencias) es una forma de conseguirlo, no el principio en sí.'},
  {ans:'DRY',txt:'La misma validación del formato del DNI está copiada en Paciente, Profesional y Administrativo.',
   exp:'Si cambia la regla hay que acordarse de cambiarla en tres sitios, y tarde o temprano alguno se queda atrás. Se extrae a un único lugar, por ejemplo una clase Dni.'},
  {ans:'D',txt:'El controlador de alertas crea el envío de SMS dentro de su método. Para probarlo hay que mandar SMS de verdad.',
@@ -191,7 +191,7 @@ class ImpresoraBasica implements Dispositivo {
     s.enviar(a.telefono, a.texto);
   }
 }`,
-  exp:'Acoplado a una clase concreta. Si recibe un Notificador (interfaz) por el constructor, en las pruebas se le pasa uno falso y en producción el de SMS.'},
+  exp:'El controlador depende de una clase concreta (SmsSender). Si depende de una abstracción, la interfaz Notificador, en las pruebas se usa uno falso y en producción el de SMS, sin tocar el controlador.'},
  {ans:'S',txt:'La clase Torneo gestiona las inscripciones, calcula la clasificación y además guarda y lee sus datos de un fichero.',
   exp:'Mezcla lógica de negocio con persistencia. La persistencia va a otra clase (un repositorio); Torneo se queda con las reglas del torneo.'},
  {ans:'I',txt:'La interfaz Usuario tiene 25 métodos (pagos, torneos, administración) y la clase Jugador solo usa 6 de verdad; el resto los deja vacíos.',
@@ -202,10 +202,14 @@ class ImpresoraBasica implements Dispositivo {
   else if (formato.equals("xlsx")) { … }
   // y ahora otro else if para "csv"
 }`,
-  exp:'Cada formato nuevo obliga a modificar código existente. Con una interfaz Exportador y una clase por formato, añadir CSV es añadir una clase.'}
+  exp:'Cada formato nuevo obliga a modificar código existente. Con una interfaz Exportador y una clase por formato, añadir CSV es añadir una clase.'},
+ {ans:'YAGNI',txt:'La primera versión de la app de un club solo tiene que gestionar socios y cuotas, pero ya se está programando el soporte para varias monedas, varios idiomas y franquicias "por si algún día hace falta".',
+  exp:'No construyas lo que nadie ha pedido todavía. Cuesta tiempo, añade código que mantener y probablemente no se use así cuando llegue. Se añade el día que haga falta de verdad.'},
+ {ans:'KISS',txt:'Para mandar un recordatorio diario a las 9:00 se propone montar una cola de mensajes distribuida con tres microservicios, cuando basta una tarea programada.',
+  exp:'La solución más sencilla que resuelve el problema es la mejor. La complejidad extra no aporta nada aquí y multiplica lo que puede fallar.'}
 ];
 
-const PAT_OPTS=[['Observer','Observer'],['Strategy','Strategy'],['State','State'],['—','Ninguno, no hace falta']];
+const PAT_OPTS=[['Factory','Factory'],['Singleton','Singleton'],['Adapter','Adapter'],['Facade','Facade'],['Observer','Observer'],['Strategy','Strategy'],['State','State'],['—','Ninguno, no hace falta']];
 const PAT=[
  {ans:'Observer',txt:'Cuando cambia la lectura de un sensor de humedad, se tienen que actualizar el panel del agricultor, el registro histórico y el módulo de alertas. Mañana puede haber más interesados.',
   exp:'Un sujeto (el sensor) notifica a varios observadores suscritos sin conocerlos en concreto. Añadir un interesado no obliga a tocar el sensor.'},
@@ -220,7 +224,17 @@ const PAT=[
  {ans:'State',txt:'El botón de un reproductor hace cosas distintas si está parado, reproduciendo o en pausa.',
   exp:'La misma acción (pulsar) con resultado distinto según el estado actual, y el propio objeto pasa de un estado a otro: State.'},
  {ans:'—',txt:'Una clase de utilidades tiene una función que convierte grados Celsius a Fahrenheit. Alguien propone aplicarle un patrón para que el diseño quede más profesional.',
-  exp:'No hay problema de diseño que resolver. Un patrón aplicado sin necesidad añade clases y complejidad sin beneficio (KISS, YAGNI).'}
+  exp:'No hay problema de diseño que resolver. Un patrón aplicado sin necesidad añade clases y complejidad sin beneficio (KISS, YAGNI).'},
+ {ans:'Factory',txt:'Según el código postal hay que crear un MensajeroLocal, un EnvioPaqueteria o una RecogidaEnTienda, y ahora ese new con if/else está copiado en cinco pantallas.',
+  exp:'Factory centraliza la creación: una fábrica decide qué clase concreta crear y el resto del código solo conoce la interfaz común. Ojo con Strategy: Factory decide qué objeto se crea; Strategy, qué algoritmo se ejecuta.'},
+ {ans:'Singleton',txt:'La configuración de la app (idioma, servidor, claves) debe existir una sola vez y ser accesible desde cualquier parte del código.',
+  exp:'Singleton garantiza una única instancia con un punto de acceso global. Es el patrón más polémico: en la práctica es estado global y dificulta las pruebas, así que úsalo con cuidado.'},
+ {ans:'Adapter',txt:'Queremos usar la librería de un proveedor de envíos, pero sus métodos no coinciden con la interfaz Transportista que usa todo nuestro código.',
+  exp:'Adapter es un traductor 1 a 1: una clase implementa Transportista y por dentro llama a la librería del proveedor. Nuestro código no cambia.'},
+ {ans:'Facade',txt:'Para confirmar un pedido hay que llamar al inventario, al cobro, a la facturación y al aviso por correo, y cada pantalla repite esas cuatro llamadas en orden.',
+  exp:'Facade ofrece un único punto de entrada, por ejemplo confirmarPedido(), que orquesta el subsistema. A diferencia de Adapter, no traduce una interfaz: simplifica varias piezas detrás de un mostrador único.'},
+ {ans:'—',txt:'Un pedido pasa de Pendiente a Enviado y a Entregado. En todos los estados se comporta igual; lo único que cambia es cuál es el siguiente estado. Alguien propone aplicar State.',
+  exp:'Sería sobre-ingeniería: si los estados no cambian el comportamiento, basta una enumeración con su tabla de transiciones. State compensa cuando cada estado responde distinto a las mismas acciones.'}
 ];
 
 function makeQuiz(root, items, opts, label, mname){
@@ -237,7 +251,7 @@ function makeQuiz(root, items, opts, label, mname){
   function render(){ answered=false; if(idx>=order.length) return summary(); const it=order[idx];
     card.innerHTML=`<p class="scen">${it.txt}</p>${it.code?`<pre class="code">${it.code.replace(/</g,'&lt;')}</pre>`:''}
       <p class="q">${label}</p>
-      <div class="opts">${opts.map(([k,n])=>`<button type="button" class="opt" data-k="${k}">${k.length<=3&&k!=='—'?`<b>${k}</b>`:''}${n}</button>`).join('')}</div>
+      <div class="opts">${opts.map(([k,n])=>`<button type="button" class="opt" data-k="${k}">${/^[A-Z]{1,5}$/.test(k)?`<b>${k}</b>`:''}${n}</button>`).join('')}</div>
       <div class="fb" hidden></div>`;
     card.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>answer(b.dataset.k))); prog(); if(window.isMark) isMark(); }
   function answer(k){ if(answered) return; answered=true; const it=order[idx], ok=k===it.ans;

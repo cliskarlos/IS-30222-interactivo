@@ -135,7 +135,7 @@ const NAME = Object.fromEntries(OPTS.map(o=>[o.k,o.n]));
 const ITEMS = [
  {dom:'Teleconsulta rural', t:'clases', ans:'asoc',
   txt:'Un médico atiende a muchos pacientes y un paciente puede ser atendido por varios médicos. Ninguno forma parte del otro.',
-  exp:'No hay semántica todo-parte, así que es una asociación con multiplicidad * a * en ambos extremos. Que uno "atienda" o "tenga" al otro no basta para poner rombos.',
+  exp:'No hay semántica todo-parte, así que es una asociación con multiplicidad 0..* en ambos extremos (muchos a muchos). Que uno "atienda" o "tenga" al otro no basta para poner rombos.',
   d:[['Paciente','c'],['Medico','c']]},
  {dom:'Teleconsulta rural', t:'clases', ans:'comp',
   txt:'La historia clínica está formada por anotaciones. Cada anotación pertenece a una sola historia y, si la historia se elimina, sus anotaciones desaparecen con ella.',

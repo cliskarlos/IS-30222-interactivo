@@ -121,7 +121,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px so
     <div class="card">
       <h2>Programa de riego de una parcela</h2>
       <p class="muted">Este diagrama tiene <strong>4 errores</strong> de modelado. Toca los estados o transiciones que creas que están mal (se marcan en color) y pulsa Corregir.</p>
-      <div class="canvas"><svg id="errsvg" viewBox="0 0 400 320" role="img" aria-label="Diagrama de estados del riego con errores"></svg></div>
+      <div class="canvas"><svg id="errsvg" viewBox="0 0 400 350" role="img" aria-label="Diagrama de estados del riego con errores"></svg></div>
       <div class="row">
         <button type="button" class="btn" id="checkErr">Corregir</button>
         <button type="button" class="btn ghost" id="resetErr">Borrar marcas</button>
@@ -169,14 +169,14 @@ const T=[
  {id:'t1',from:'Pendiente',to:'Confirmada',ev:['pagoOK'],lab:'pagoOK',ldx:-38},
  {id:'t2',from:'Pendiente',to:'Cancelada',ev:['cancelar'],lab:'cancelar',ldy:-9},
  {id:'t3',from:'Confirmada',to:'Cancelada',ev:['cancelar'],guard:()=>mins>30,lab:'cancelar [faltan > 30 min]'},
- {id:'t4',from:'Confirmada',to:'Caducada',ev:['tras15'],lab:'tras(15 min)',ldy:-9},
+ {id:'t4',from:'Confirmada',to:'Caducada',ev:['tras15'],lab:'plazoAgotado',ldy:-9},
  {id:'t5',from:'Confirmada',to:'EnCurso',ev:['conectar'],lab:'conectar',ldx:-38},
  {id:'t6',from:'EnCurso',to:'Finalizada',ev:['desconectar','bateriaLlena'],lab:'desconectar | bateríaLlena',ldy:-22},
  {id:'t7',from:'EnCurso',to:'Suspendida',ev:['falloRed'],lab:'falloRed',off:14,ldx:-16},
  {id:'t8',from:'Suspendida',to:'EnCurso',ev:['redOK'],lab:'redOK',off:14,ldx:10},
  {id:'t9',from:'Suspendida',to:'Finalizada',ev:['desconectar'],lab:'desconectar',ldx:14}
 ];
-const EVENTS=[['pagoOK','pagoOK'],['cancelar','cancelar'],['conectar','conectar'],['desconectar','desconectar'],['bateriaLlena','bateríaLlena'],['falloRed','falloRed'],['redOK','redOK'],['tras15','pasan 15 min']];
+const EVENTS=[['pagoOK','pagoOK'],['cancelar','cancelar'],['conectar','conectar'],['desconectar','desconectar'],['bateriaLlena','bateríaLlena'],['falloRed','falloRed'],['redOK','redOK'],['tras15','plazoAgotado']];
 const RETOS=[
  ['r1','Completa una recarga sin incidencias.'],
  ['r2','Completa una recarga que sufra un corte de red.'],
@@ -223,10 +223,10 @@ document.getElementById('restart').addEventListener('click',()=>{ cur='Pendiente
 drawSim();
 
 /* ---------- ENCONTRAR ERRORES ---------- */
-const R={Inactivo:[80,75],Regando:[300,75],Pausado:[190,180],Averiado:[310,270],Mantenimiento:[80,270]};
+const R={Inactivo:[80,75],Regando:[300,75],Pausado:[190,215],Averiado:[310,310],Mantenimiento:[80,310]};
 const RT=[
- {id:'a1',from:'Inactivo',to:'Regando',lab:'cuando(humedad < umbral)',off:-16,ldy:-6},
- {id:'a2',from:'Regando',to:'Inactivo',lab:'cuando(humedad ≥ umbral)',off:-16,ldy:2},
+ {id:'a1',from:'Inactivo',to:'Regando',lab:'lectura [humedad < umbral]',off:-16,ldy:-6},
+ {id:'a2',from:'Regando',to:'Inactivo',lab:'lectura [humedad ≥ umbral]',off:-16,ldy:2},
  {id:'a3',from:'Regando',to:'Pausado',lab:'lluvia',off:12},
  {id:'a4',from:'Pausado',to:'Regando',lab:'finLluvia',off:12,err:'nd'},
  {id:'a5',from:'Pausado',to:'Inactivo',lab:'finLluvia',off:12,err:'nd'},
@@ -242,7 +242,7 @@ const ERRS={
  inalc:{t:'Estado inalcanzable',x:'Ninguna transición entra en Mantenimiento, así que nunca se llega a él. Falta, por ejemplo, Inactivo → Mantenimiento con el evento revisión.'}
 };
 const OKX={
- a1:'Correcta: cuando(…) es un evento de cambio, se dispara al cumplirse la condición.',
+ a1:'Correcta: ante cada lectura, la guarda decide si empieza el riego.',
  a2:'Correcta: vuelve a Inactivo cuando la humedad alcanza el umbral.',
  a3:'Correcta: la lluvia pausa el riego.',
  a7:'Correcta: un fallo de la bomba lleva a Averiado. El problema está en Averiado, no en esta transición.',

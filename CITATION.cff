@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Si usas este material, cítalo así."
 type: software
 title: "Ingeniería del Software: material interactivo"
-version: 1.0.0
+version: 1.1.0
 license: CC-BY-NC-SA-4.0
 authors:
   - family-names: "Marín Lora"
