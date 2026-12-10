@@ -90,6 +90,11 @@
     't4-principios-patrones': 'Principios y patrones de diseño',
     't5-laboratorio-pruebas': 'Laboratorio de pruebas',
     'proyecto-autorrevision': 'Autorrevisión del dossier',
+    't1-proceso-profesion': 'Proceso y profesión',
+    't2-capturar-requisitos': 'Capturar y priorizar requisitos',
+    't3-que-diagrama': '¿Qué diagrama uso?',
+    't4-arquitectura': 'Arquitectura y vistas',
+    't5-fundamentos-pruebas': 'Fundamentos y automatización de pruebas',
     'index': 'Portada'
   };
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
