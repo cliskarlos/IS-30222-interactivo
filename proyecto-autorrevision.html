@@ -73,7 +73,7 @@ textarea{width:100%;min-height:120px;font-family:var(--mono);font-size:13px;bord
 <div class="wrap">
   <nav class="site" aria-label="Navegación"><a href="index.html">← Ingeniería del Software · Material interactivo</a><span>EUPT · Universidad de Zaragoza</span></nav>
   <header>
-    <div class="eyebrow">IS 30222 · Proyecto (P2) · Sesión 11</div>
+    <div class="eyebrow">IS 30222 · Proyecto (P2) · Sesión 12</div>
     <h1>Autorrevisión del dossier</h1>
     <p class="intro">La pregunta de fondo: ¿podría otra persona implementar tu sistema solo con tus planos, sin preguntarte nada? Repasa cada punto con el dossier abierto y sé honesto. Al final tendrás la lista de lo que te queda por arreglar antes de la entrega final.</p>
   </header>
@@ -106,35 +106,36 @@ const PH=[
  {k:'e1',t:'E1 · Requisitos',items:[
   ['Tengo entre 15 y 30 requisitos funcionales, numerados.','Cada uno con un identificador que pueda citar desde otras partes del dossier.'],
   ['Mis requisitos no funcionales son verificables.','Sin "rápido", "fácil" o "seguro" a secas: cada uno dice qué se mide y cuánto.'],
-  ['Tengo entre 8 y 15 casos de uso, y los principales están escritos en narrativa completa.','Actor, precondiciones, flujo principal, flujos alternativos y postcondiciones.'],
+  ['Tengo entre 8 y 15 casos de uso, y al menos 2 o 3 escritos en narrativa completa.','Actor, precondiciones, flujo principal, flujos alternativos y postcondiciones.'],
   ['Los requisitos están priorizados (MoSCoW).',''],
   ['Ningún requisito describe una solución técnica en vez de una necesidad.','"Se usará una base de datos X" no es un requisito del usuario.']]},
  {k:'e2',t:'E2 · Análisis',items:[
-  ['El diagrama de casos de uso tiene límite del sistema y solo usa «include» y «extend» donde existen de verdad.',''],
+  ['El diagrama de casos de uso tiene límite del sistema y solo usa «include» y «extend» donde existen de verdad.','Entre actor y caso de uso, una línea simple sin flecha.'],
   ['El modelo de dominio tiene entre 6 y 12 clases, con multiplicidad en todas las asociaciones.',''],
   ['Solo hay rombos (agregación o composición) donde hay una relación todo-parte real.','La asociación es la opción por defecto.'],
   ['Tengo al menos un diagrama de secuencia y uno de estados sobre casos no triviales.',''],
   ['Las vistas son coherentes entre sí.','Cada objeto de un diagrama de secuencia existe como clase; los estados del diagrama de estados encajan con la clase a la que pertenecen.']]},
  {k:'e3',t:'E3 · Diseño',items:[
   ['He elegido un estilo arquitectónico y explico por qué.','Y qué alternativa descarté.'],
-  ['Tengo las vistas de paquetes, componentes y despliegue.',''],
+  ['Tengo las vistas de paquetes, componentes y despliegue.','En componentes, la interfaz requerida es el semicírculo (socket) que encaja en la piruleta de quien la ofrece, no una dependencia «use».'],
   ['Las clases de diseño tienen visibilidad, tipos y operaciones.','No es el mismo diagrama que el de análisis con más detalle pintado encima.'],
-  ['He aplicado al menos un patrón y explico qué problema resuelve.','Si lo quito, ¿qué empeora?'],
+  ['El diagrama de clases de diseño aplica cohesión, acoplamiento y SOLID.','Sé señalar qué principio aplico y en qué clase.'],
+  ['He aplicado al menos un patrón justificado y explico qué problema resuelve.','Vale cualquiera del catálogo si resuelve una variabilidad real. Si uso State, cada estado cambia el comportamiento; si solo cambia el estado siguiente, basta una enumeración.'],
   ['Las decisiones importantes están en la bitácora, con sus alternativas.','']]},
- {k:'e4',t:'E4 · Pruebas y guía de implementación',items:[
+ {k:'e4',t:'E4 · Plan de pruebas y trazabilidad',items:[
   ['Tengo casos de caja negra (particiones y valores límite) sobre funciones con lógica de mi sistema.','No sobre un CRUD.'],
   ['Aplico al menos una técnica de caja blanca.','Cobertura de ramas, caminos básicos o complejidad ciclomática.'],
-  ['Las operaciones clave tienen contrato (precondiciones y postcondiciones).',''],
-  ['Las operaciones con lógica tienen pseudocódigo que un programador podría seguir.',''],
-  ['Tengo una matriz de trazabilidad: requisito → diseño → prueba.','Ningún requisito funcional se queda sin prueba.']]},
+  ['Cada caso de prueba indica entrada, resultado esperado y el requisito del que sale.','Y se refiere a clases y operaciones que existen en mi diseño.'],
+  ['Tengo una matriz de trazabilidad: requisito → diseño → prueba.','Ningún requisito funcional se queda sin prueba, y ninguna prueba sale de la nada.']]},
  {k:'int',t:'Cierre e integración',items:[
   ['Los nombres son los mismos en todo el dossier.','La misma clase no se llama de tres formas distintas en tres diagramas.'],
-  ['He incorporado el feedback de cada fase.',''],
+  ['He incorporado el feedback de cada fase.','El dossier es un único documento con las fases corregidas, no E1-E4 pegadas una detrás de otra.'],
+  ['Incluyo una tabla de cambios: qué se me señaló, qué he cambiado y dónde está.',''],
   ['Alguien ha leído una parte de mi dossier y ha entendido qué construir sin preguntarme.','Un compañero, por ejemplo.'],
   ['El repositorio tiene commits fechados a lo largo del semestre.',''],
   ['Sé explicar con mis palabras cada decisión del dossier.','Si algo lo escribió una herramienta, lo he entendido y lo he hecho mío.']]}
 ];
-const KEY='is30222-autorrevision-v1';
+const KEY='is30222-autorrevision-v2';
 let st={};
 try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
